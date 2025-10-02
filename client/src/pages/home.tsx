@@ -13,23 +13,25 @@ const CONFIG = {
   ubicacion: {
     lat: -33.2267,
     lng: -66.2333,
-    nombre: "La Colina - Potrero de los Funes, San Luis",
+    nombre: "AVDA AV CIRCUNVALACION Nro. Puerta 73 PARCE Sin Barrio, D5701, Potrero de los Funes, San Luis",
+    direccion: "Av. Circunvalación Nro. Puerta 73",
+    ciudad: "Potrero de los Funes, San Luis",
   },
 };
 
 const INSTALACIONES: Cabin[] = [
   {
     id: 1,
-    tipo: "Cabaña Estándar",
+    tipo: "Dpto. 1",
     capacidad: "4 personas",
     precio: "$120.000",
     imagen: "https://images.unsplash.com/photo-1587381420270-3e1a5b9e6904?w=800&auto=format&fit=crop",
     habitaciones: 2,
-    descripcion: "Perfecta para familias pequeñas",
+    descripcion: "Perfecto para familias pequeñas",
   },
   {
     id: 2,
-    tipo: "Cabaña Premium",
+    tipo: "Dpto. 2",
     capacidad: "6 personas",
     precio: "$180.000",
     imagen: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=800&auto=format&fit=crop",
@@ -38,12 +40,30 @@ const INSTALACIONES: Cabin[] = [
   },
   {
     id: 3,
-    tipo: "Suite Ejecutiva",
+    tipo: "Dpto. 3",
+    capacidad: "4 personas",
+    precio: "$125.000",
+    imagen: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&auto=format&fit=crop",
+    habitaciones: 2,
+    descripcion: "Ideal para familias",
+  },
+  {
+    id: 4,
+    tipo: "Dpto. 4",
     capacidad: "2 personas",
     precio: "$95.000",
-    imagen: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&auto=format&fit=crop",
+    imagen: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&auto=format&fit=crop",
     habitaciones: 1,
     descripcion: "Ideal para parejas",
+  },
+  {
+    id: 5,
+    tipo: "Dpto. 5",
+    capacidad: "5 personas",
+    precio: "$150.000",
+    imagen: "https://images.unsplash.com/photo-1502672260066-6bc35f0a1ec1?w=800&auto=format&fit=crop",
+    habitaciones: 2,
+    descripcion: "Amplio y luminoso",
   },
 ];
 
@@ -77,7 +97,13 @@ export default function HomePage() {
     <div className="min-h-screen bg-background">
       <header className="bg-card shadow-md border-b-4 border-primary sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 py-4 md:py-6">
-          <div className="flex items-center justify-center md:justify-start">
+          <div className="flex items-center justify-center md:justify-start gap-4">
+            <img 
+              src="/logo.jpeg" 
+              alt="La Colina Logo" 
+              className="h-16 md:h-20 w-auto object-contain"
+              data-testid="img-logo"
+            />
             <div>
               <h1 className="text-2xl md:text-3xl lg:text-4xl font-display font-bold text-primary" data-testid="text-header-title">
                 La Colina
