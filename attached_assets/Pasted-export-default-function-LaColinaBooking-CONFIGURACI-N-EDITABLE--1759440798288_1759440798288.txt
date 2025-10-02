@@ -1,0 +1,319 @@
+export default function LaColinaBooking() {
+  // ============= CONFIGURACIÓN EDITABLE =============
+  const CONFIG = {
+    whatsapp: "5491112345678", // Cambia por tu número real
+    instagram: "@lacolina_potrero", // Cambia por tu Instagram
+    ubicacion: {
+      lat: -33.2267,
+      lng: -66.2333,
+      nombre: "La Colina - Potrero de los Funes, San Luis"
+    }
+  };
+
+  const INSTALACIONES = [
+    {
+      id: 1,
+      tipo: "Cabaña Estándar",
+      capacidad: "4 personas",
+      precio: "$120.000",
+      imagen: "https://images.unsplash.com/photo-1587381420270-3e1a5b9e6904?w=800&auto=format&fit=crop",
+      habitaciones: 2,
+      descripcion: "Perfecta para familias pequeñas"
+    },
+    {
+      id: 2,
+      tipo: "Cabaña Premium",
+      capacidad: "6 personas",
+      precio: "$180.000",
+      imagen: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=800&auto=format&fit=crop",
+      habitaciones: 3,
+      descripcion: "Mayor espacio y confort"
+    },
+    {
+      id: 3,
+      tipo: "Suite Ejecutiva",
+      capacidad: "2 personas",
+      precio: "$95.000",
+      imagen: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800&auto=format&fit=crop",
+      habitaciones: 1,
+      descripcion: "Ideal para parejas"
+    }
+  ];
+  // ==================================================
+
+  const [checkIn, setCheckIn] = useState('');
+  const [checkOut, setCheckOut] = useState('');
+  const [guests, setGuests] = useState(2);
+  const [showResults, setShowResults] = useState(false);
+
+  const serviciosIncluidos = [
+    { icon: Bed, text: "Ropa blanca" },
+    { icon: Flame, text: "Parrilla" },
+    { icon: UtensilsCrossed, text: "Cocina equipada" },
+    { icon: Waves, text: "Pileta" },
+    { icon: TreePine, text: "Zonas verdes" },
+    { icon: MapPin, text: "Vista al lago" }
+  ];
+
+  const handleSearch = () => {
+    if (!checkIn || !checkOut) {
+      alert('Por favor selecciona las fechas de entrada y salida');
+      return;
+    }
+    setShowResults(true);
+  };
+
+  const handleWhatsAppReserva = (facility) => {
+    const mensaje = `Hola! Me interesa reservar *${facility.tipo}* para *${guests} personas* desde el *${checkIn}* hasta *${checkOut}*. ¿Podrían confirmarme disponibilidad y precio final? ¡Gracias!`;
+    const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+    window.open(url, '_blank');
+  };
+
+  const handleWhatsAppContacto = () => {
+    const mensaje = `Hola! Quisiera consultar sobre las instalaciones de La Colina. ¿Me pueden brindar más información?`;
+    const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+    window.open(url, '_blank');
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-blue-50">
+      {/* Header */}
+      <header className="bg-white shadow-md border-b-4 border-green-700">
+        <div className="max-w-7xl mx-auto px-4 py-6">
+          <div className="flex items-center justify-center md:justify-start">
+            <img 
+              src="https://i.imgur.com/placeholder.png" 
+              alt="La Colina Logo" 
+              className="h-20 mr-4"
+              onError={(e) => {
+                e.target.style.display = 'none';
+                e.target.nextSibling.style.display = 'block';
+              }}
+            />
+            <div style={{display: 'none'}}>
+              <h1 className="text-4xl font-bold text-green-800">La Colina</h1>
+            </div>
+            <div>
+              <h1 className="text-3xl font-bold text-green-800">La Colina</h1>
+              <p className="text-gray-600 mt-1">Potrero de los Funes, San Luis</p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content */}
+      <main className="max-w-7xl mx-auto px-4 py-8">
+        {/* Promo Banner */}
+        <div className="bg-gradient-to-r from-green-700 to-green-600 text-white rounded-2xl shadow-xl p-6 mb-8 text-center">
+          <p className="text-2xl font-bold">✨ ¡Mientras más noches nos elijas, mejor precio te haremos! ✨</p>
+          <p className="text-green-100 mt-2">Consultanos por estadías prolongadas</p>
+        </div>
+
+        {/* Search Form */}
+        <div className="bg-white rounded-2xl shadow-xl p-8 mb-8 border-2 border-green-100">
+          <h2 className="text-2xl font-bold text-gray-800 mb-6">Buscar Disponibilidad</h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <Calendar className="inline-block w-4 h-4 mr-1" />
+                Fecha de Entrada
+              </label>
+              <input
+                type="date"
+                value={checkIn}
+                onChange={(e) => setCheckIn(e.target.value)}
+                min={new Date().toISOString().split('T')[0]}
+                className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-green-600 focus:border-green-600"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <Calendar className="inline-block w-4 h-4 mr-1" />
+                Fecha de Salida
+              </label>
+              <input
+                type="date"
+                value={checkOut}
+                onChange={(e) => setCheckOut(e.target.value)}
+                min={checkIn || new Date().toISOString().split('T')[0]}
+                className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-green-600 focus:border-green-600"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <Users className="inline-block w-4 h-4 mr-1" />
+                Huéspedes
+              </label>
+              <select
+                value={guests}
+                onChange={(e) => setGuests(Number(e.target.value))}
+                className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-green-600 focus:border-green-600"
+              >
+                {[1, 2, 3, 4, 5, 6, 7, 8].map(num => (
+                  <option key={num} value={num}>{num} {num === 1 ? 'persona' : 'personas'}</option>
+                ))}
+              </select>
+            </div>
+
+            <div className="flex items-end">
+              <button
+                onClick={handleSearch}
+                className="w-full bg-gradient-to-r from-green-700 to-green-600 text-white font-bold py-3 px-6 rounded-lg hover:from-green-800 hover:to-green-700 transform hover:scale-105 transition-all shadow-lg hover:shadow-xl"
+              >
+                🔍 Buscar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Servicios Incluidos */}
+        <div className="bg-gradient-to-br from-green-50 to-blue-50 rounded-2xl shadow-lg p-8 mb-8 border-2 border-green-200">
+          <h3 className="text-2xl font-bold text-green-800 mb-6 text-center">
+            ✅ Todos nuestros alojamientos incluyen
+          </h3>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+            {serviciosIncluidos.map((servicio, idx) => (
+              <div key={idx} className="flex flex-col items-center text-center">
+                <div className="bg-white rounded-full p-4 shadow-md mb-3">
+                  <servicio.icon className="w-8 h-8 text-green-700" />
+                </div>
+                <p className="text-sm font-semibold text-gray-700">{servicio.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Results */}
+        {showResults && (
+          <div className="mb-12">
+            <h3 className="text-2xl font-bold text-gray-800 mb-6">
+              Nuestras Instalaciones
+            </h3>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {INSTALACIONES.map(facility => (
+                <div key={facility.id} className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-2xl transition-shadow border border-gray-100">
+                  <div className="relative h-48">
+                    <img
+                      src={facility.imagen}
+                      alt={facility.tipo}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute top-4 right-4 bg-green-700 text-white px-3 py-1 rounded-full font-bold">
+                      {facility.precio}
+                    </div>
+                  </div>
+                  
+                  <div className="p-6">
+                    <h4 className="text-xl font-bold text-gray-800 mb-2">{facility.tipo}</h4>
+                    <p className="text-gray-600 mb-2">{facility.descripcion}</p>
+                    <div className="flex items-center text-gray-600 mb-4">
+                      <Users className="w-4 h-4 mr-2" />
+                      <span className="text-sm">{facility.capacidad} • {facility.habitaciones} {facility.habitaciones === 1 ? 'habitación' : 'habitaciones'}</span>
+                    </div>
+                    
+                    <button
+                      onClick={() => handleWhatsAppReserva(facility)}
+                      className="w-full bg-gradient-to-r from-green-600 to-green-500 text-white font-bold py-3 px-6 rounded-lg hover:from-green-700 hover:to-green-600 transform hover:scale-105 transition-all shadow-md hover:shadow-lg flex items-center justify-center"
+                    >
+                      <Phone className="w-5 h-5 mr-2" />
+                      Consultar Disponibilidad
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {!showResults && (
+          <div className="text-center py-12">
+            <div className="text-6xl mb-4">🏔️</div>
+            <h3 className="text-xl font-semibold text-gray-700 mb-2">
+              Encuentra tu alojamiento ideal
+            </h3>
+            <p className="text-gray-500">
+              Selecciona tus fechas y cantidad de huéspedes para ver nuestras instalaciones
+            </p>
+          </div>
+        )}
+
+        {/* Contacto */}
+        <div className="bg-white rounded-2xl shadow-xl p-8 mb-8 border-2 border-green-100">
+          <h3 className="text-2xl font-bold text-green-800 mb-6 text-center">📞 Contacto</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+            <button
+              onClick={handleWhatsAppContacto}
+              className="flex items-center justify-center bg-gradient-to-r from-green-600 to-green-500 text-white font-bold py-4 px-6 rounded-lg hover:from-green-700 hover:to-green-600 transform hover:scale-105 transition-all shadow-md"
+            >
+              <Phone className="w-6 h-6 mr-3" />
+              <div className="text-left">
+                <div className="text-sm opacity-90">WhatsApp</div>
+                <div>Solo mensajes</div>
+              </div>
+            </button>
+            
+            <a
+              href={`https://instagram.com/${CONFIG.instagram.replace('@', '')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center bg-gradient-to-r from-pink-600 to-purple-600 text-white font-bold py-4 px-6 rounded-lg hover:from-pink-700 hover:to-purple-700 transform hover:scale-105 transition-all shadow-md"
+            >
+              <Instagram className="w-6 h-6 mr-3" />
+              <div className="text-left">
+                <div className="text-sm opacity-90">Instagram</div>
+                <div>{CONFIG.instagram}</div>
+              </div>
+            </a>
+          </div>
+          <p className="text-center text-gray-600 mt-6 text-sm">
+            💬 Respondemos todos los mensajes a la brevedad
+          </p>
+        </div>
+
+        {/* Mapa */}
+        <div className="bg-white rounded-2xl shadow-xl p-8 border-2 border-green-100">
+          <h3 className="text-2xl font-bold text-green-800 mb-6 text-center">
+            <MapPin className="inline-block w-6 h-6 mr-2" />
+            Nuestra Ubicación
+          </h3>
+          <div className="rounded-xl overflow-hidden shadow-lg">
+            <iframe
+              src={`https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3406.123!2d${CONFIG.ubicacion.lng}!3d${CONFIG.ubicacion.lat}!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzPCsDEzJzM2LjEiUyA2NsKwMTMnNTkuOSJX!5e0!3m2!1ses!2sar!4v1234567890`}
+              width="100%"
+              height="400"
+              style={{ border: 0 }}
+              allowFullScreen=""
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Ubicación La Colina"
+            ></iframe>
+          </div>
+          <p className="text-center text-gray-600 mt-4">
+            📍 {CONFIG.ubicacion.nombre}
+          </p>
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-gradient-to-r from-green-800 to-green-700 text-white mt-16 py-8">
+        <div className="max-w-7xl mx-auto px-4 text-center">
+          <h3 className="text-2xl font-bold mb-2">La Colina</h3>
+          <p className="text-green-100">Potrero de los Funes, San Luis</p>
+          <div className="mt-4 flex justify-center space-x-6">
+            <a href={`https://wa.me/${CONFIG.whatsapp}`} target="_blank" rel="noopener noreferrer" className="hover:text-green-200 transition">
+              <Phone className="inline-block w-5 h-5 mr-1" /> WhatsApp
+            </a>
+            <a href={`https://instagram.com/${CONFIG.instagram.replace('@', '')}`} target="_blank" rel="noopener noreferrer" className="hover:text-green-200 transition">
+              <Instagram className="inline-block w-5 h-5 mr-1" /> {CONFIG.instagram}
+            </a>
+          </div>
+          <p className="text-green-200 mt-4 text-sm">© 2025 La Colina - Todos los derechos reservados</p>
+        </div>
+      </footer>
+    </div>
+  );
+}
