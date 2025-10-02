@@ -16,14 +16,14 @@ export default function HeroSection({ children }: HeroSectionProps) {
       </div>
       
       <div className="relative z-10 h-full flex flex-col items-center justify-center px-4">
-        <div className="text-center mb-8 md:mb-12">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-extrabold text-white mb-3 md:mb-4 drop-shadow-lg" data-testid="text-hero-title">
+        <div className="text-center mb-8 md:mb-12 max-w-4xl bg-black/30 backdrop-blur-sm rounded-2xl p-6 md:p-8">
+          <h1 className="text-3xl md:text-4xl lg:text-5xl font-display font-extrabold text-white mb-3 md:mb-4" style={{ textShadow: '2px 2px 8px rgba(0,0,0,0.8), 0 0 20px rgba(0,0,0,0.5)' }} data-testid="text-hero-title">
             Tu Refugio en las Sierras de San Luis
           </h1>
-          <p className="text-lg md:text-xl lg:text-2xl text-white/90 font-medium drop-shadow-md" data-testid="text-hero-subtitle">
-            Cabañas frente al lago en Potrero de los Funes
+          <p className="text-base md:text-lg lg:text-xl text-white/95 font-medium" style={{ textShadow: '1px 1px 4px rgba(0,0,0,0.7)' }} data-testid="text-hero-subtitle">
+            Departamentos frente al lago en Potrero de los Funes
           </p>
-          <p className="text-sm md:text-base text-white/80 mt-3 drop-shadow-md" data-testid="text-hero-trust">
+          <p className="text-sm md:text-base text-white/90 mt-3" style={{ textShadow: '1px 1px 4px rgba(0,0,0,0.7)' }} data-testid="text-hero-trust">
             Reservá directo por WhatsApp - Sin comisiones
           </p>
         </div>
